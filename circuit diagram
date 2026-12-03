@@ -1,0 +1,23 @@
+🏗️ System Architecture
+                   ┌─────────────────────┐
+                   │     ESP32 MCU        │
+                   │                     │
+  Object Sensor ──►│  GPIO 13 (KIIT)     │
+  Wet Bin Full  ──►│  GPIO 33 (KIIT)     │──► Servo Motor (GPIO 23)
+  Dry Bin Full  ──►│  GPIO 14 (KIIT)     │
+  Rain Sensor   ──►│  GPIO 21 (KIIT)     │
+                   │                     │
+  Object Sensor ──►│  GPIO 27 (Silicon)  │
+  Wet Bin Full  ──►│  GPIO 26 (Silicon)  │──► Servo Motor (GPIO 22)
+  Dry Bin Full  ──►│  GPIO 25 (Silicon)  │
+  Rain Sensor   ──►│  GPIO 19 (Silicon)  │
+                   └──────────┬──────────┘
+                              │ Wi-Fi
+                              ▼
+                   ┌─────────────────────┐
+                   │   Blynk IoT Cloud    │
+                   │  V0 - KIIT Wet Bin  │
+                   │  V1 - KIIT Dry Bin  │
+                   │  V2 - Sil. Wet Bin  │
+                   │  V3 - Sil. Dry Bin  │
+                   └─────────────────────┘
